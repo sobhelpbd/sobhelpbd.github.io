@@ -1,67 +1,53 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta name="google-site-verification" content="yjiTdRAtcLGTMLxdsPkTUq_0IPW4eGEmp25AFm_H3-Q" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SobHelpBD - Siam</title>
 <style>
-body{font-family:Arial;background:#fff7e6;margin:0;text-align:center}
-.top{background:linear-gradient(#ff9800,#ff5722);color:white;padding:20px;border-radius:0 0 25px 25px}
-.top img{width:110px;height:110px;border-radius:50%;border:4px solid white}
-.top h1{margin:5px;font-size:34px}
-.searchBox{width:92%;padding:13px;border-radius:25px;border:2px solid #ff9800;font-size:16px;margin:15px 0}
-.grid{display:flex;flex-wrap:wrap;justify-content:center}
-.grid div{background:white;padding:12px;margin:5px;border-radius:15px;width:42%;box-shadow:0 2px 6px #ccc}
-.card{background:white;margin:10px;padding:15px;border-radius:15px;box-shadow:0 2px 8px #ccc;text-align:left}
-.card button{background:#ff9800;color:white;border:none;padding:8px 15px;border-radius:15px;margin-top:8px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:sans-serif;background:#fff7e6}
+header{background:linear-gradient(#ff8a00,#ff4d00);color:#fff;text-align:center;padding:25px 15px 30px;border-radius:0 0 25px 25px}
+header h1{margin:5px 0 0;font-size:32px}
+.search{margin:15px;padding:13px;border:2px solid orange;border-radius:30px;width:calc(100% - 30px);font-size:16px;outline:none}
+.menu{display:flex;flex-direction:column;gap:10px;padding:0 15px}
+button{padding:14px;border:0;border-radius:15px;background:#fff;font-size:17px;box-shadow:0 2px 5px #ddd;cursor:pointer;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button:active{background:#ffe0b2}
+.page{display:none;padding:15px}
+.page.active{display:block}
+.back{background:#000;color:#fff;padding:12px 20px;border-radius:20px}
+.card{background:#fff;padding:15px;border-radius:15px;margin:10px 0;box-shadow:0 2px 5px #ddd}
+input{width:100%;padding:12px;border:1px solid #ccc;border-radius:12px;font-size:16px}
 </style>
 </head>
 <body>
-<div class="top">
-<img src="https://via.placeholder.com/150/FF9800/FFFFFF?text=Siam">
-<h1>SobHelpBD</h1>
-<h2>Siam</h2>
-<p>সব সাহায্য এক জায়গায়</p>
+<div id="home">
+<header><div style="font-size:40px">🧡</div><h1>SobHelpBD</h1><h2>Siam</h2><p>All help in one place</p></header>
+<input class="search" id="searchBox" placeholder="🔍 Search... Islamic, Math, Name..." oninput="filterBtn()">
+<div class="menu" id="menu">
+<button onclick="openPage('islamic')">🕌 Islamic</button>
+<button onclick="openPage('math')">➗ Mathematics</button>
+<button onclick="openPage('gk')">🧠 General Knowledge</button>
+<button onclick="openPage('name')">💖 Name Meaning</button>
+<button onclick="openPage('gmail')">📧 Gmail Security</button>
+<button onclick="openPage('video')">🎬 Video</button>
+<button onclick="openPage('mobile')">📱 Mobile Tips</button>
+<button onclick="openPage('study')">📚 Study Tips</button>
 </div>
-<input class="searchBox" id="search" onkeyup="doSearch()" placeholder="🔍 সার্চ করো... নাম, কুইজ, ভিডিও, Gmail">
-<div class="grid">
-<div onclick="showCat('islamic')">🕌 ইসলামিক</div>
-<div onclick="showCat('math')">➗ গণিত</div>
-<div onclick="showCat('gk')">🧠 সাধারণ জ্ঞান</div>
-<div onclick="showCat('name')">📛 নামের অর্থ</div>
-<div onclick="showCat('gmail')">📧 Gmail সুরক্ষা</div>
-<div onclick="showCat('video')">🎥 ভিডিও</div>
-<div onclick="showCat('mobile')">📱 মোবাইল টিপস</div>
-<div onclick="showCat('study')">📚 পড়াশোনার টিপস</div>
 </div>
-<div
-<button onclick="loadMore()" style="padding:12px 25px;background:#2196f3;color:white;border:none;border-radius:20px;margin:15px">আরো দেখো 👇</button>
+<div id="islamic" class="page"><button class="back" onclick="goHome()">⬅ Back</button><h2>🕌 Islamic</h2><div class="card"><b>৫ ওয়াক্ত নামাজ:</b><br>ফজর - ২ রাকাত<br>যোহর - ৪ রাকাত<br>আসর - ৪ রাকাত<br>মাগরিব - ৩ রাকাত<br>এশা - ৪ রাকাত</div><div class="card"><b>দোয়া:</b><br>সুবহানাল্লাহ - ৩৩ বার<br>আলহামদুলিল্লাহ - ৩৩ বার<br>আল্লাহু আকবর - ৩৪ বার</div></div>
+<div id="math" class="page"><button class="back" onclick="goHome()">⬅ Back</button><h2>➗ Mathematics</h2><div class="card"><b>নামতা:</b><br>২ x ১ = ২<br>২ x ২ = ৪<br>২ x ৩ = ৬<br>২ x ৪ = ৮<br>২ x ৫ = ১০</div><div class="card"><b>সূত্র:</b><br>আয়তক্ষেত্র = দৈর্ঘ্য x প্রস্থ<br>বর্গ = বাহু x বাহু<br>ত্রিভুজ = ১/২ x ভূমি x উচ্চতা</div></div>
+<div id="gk" class="page"><button class="back" onclick="goHome()">⬅ Back</button><h2>🧠 General Knowledge</h2><div class="card">🇧🇩 বাংলাদেশের রাজধানী - ঢাকা</div><div class="card">🇧🇩 জাতীয় মাছ - ইলিশ</div><div class="card">🇧🇩 জাতীয় ফল - কাঁঠাল</div><div class="card">🌍 পৃথিবীর সবচেয়ে বড় মহাসাগর - প্রশান্ত মহাসাগর</div></div>
+<div id="name" class="page"><button class="back" onclick="goHome()">⬅ Back</button><h2>💖 Name Meaning</h2><input id="nameInput" placeholder="নাম লিখো... যেমন: সিয়াম" oninput="findName()"><div class="card" id="nameResult">নাম লিখো, অর্থ দেখাবে।<br><br><b>সিয়াম:</b> রোজা / সংযমী<br><b>রাহিম:</b> দয়ালু<br><b>করিম:</b> সম্মানিত<br><b>ফাতিমা:</b> পবিত্র<br><b>আয়েশা:</b> সুখী</div></div>
+<div id="gmail" class="page"><button class="back" onclick="goHome()">⬅ Back</button><h2>📧 Gmail Security</h2><div class="card">1. 2-Step Verification চালু করো<br>2. পাসওয়ার্ড কাউকে দিও না<br>3. অচেনা লিংকে ক্লিক করো না<br>4. অন্য ফোনে লগইন থাকলে Log out করো</div></div>
+<div id="video" class="page"><button class="back" onclick="goHome()">⬅ Back</button><h2>🎬 Video</h2><div class="card">এখানে পরে তোমার YouTube ভিডিও লিংক বসাবো।</div></div>
+<div id="mobile" class="page"><button class="back" onclick="goHome()">⬅ Back</button><h2>📱 Mobile Tips</h2><div class="card"><b>GP MB চেক:</b> *121*1*4#<br><b>GP টাকা চেক:</b> *566#<br><b>নিজের নম্বর:</b> *2#</div><div class="card">ফোন স্লো হলে অপ্রয়োজনীয় অ্যাপ ডিলিট করো।</div></div>
+<div id="study" class="page"><button class="back" onclick="goHome()">⬅ Back</button><h2>📚 Study Tips</h2><div class="card">1. প্রতিদিন ১ ঘণ্টা পড়ো<br>2. মুখস্থ না করে বুঝে পড়ো<br>3. ফোন দূরে রেখে পড়ো<br>4. রাতে তাড়াতাড়ি ঘুমাও</div></div>
 <script>
-let data=[{q:"Arif নামের অর্থ কি?",a:"Arif মানে জ্ঞানী",c:"name",tag:"arif"},{q:"Mahim নামের অর্থ কি?",a:"Mahim মানে মহান",c:"name",tag:"mahim"},{q:"Tasnim নামের অর্থ কি?",a:"Tasnim মানে জান্নাতের ঝর্ণা",c:"name",tag:"tasnim"},{q:"Jamil নামের অর্থ কি?",a:"Jamil মানে সুন্দর",c:"name",tag:"jamil"},{q:"Rima নামের অর্থ কি?",a:"Rima মানে সুন্দর",c:"name",tag:"rima"},{q:"Sakib নামের অর্থ কি?",a:"Sakib মানে উজ্জ্বল",c:"name",tag:"sakib"},{q:"Nabila নামের অর্থ কি?",a:"Nabila মানে বুদ্ধিমতী",c:"name",tag:"nabila"},{q:"Kawsar নামের অর্থ কি?",a:"Kawsar মানে জান্নাতের নহর",c:"name",tag:"kawsar"},{q:"Mahi নামের অর্থ কি?",a:"Mahi মানে চাঁদ",c:"name",tag:"mahi"},{q:"Tahsin নামের অর্থ কি?",a:"Tahsin মানে সুন্দর করা",c:"name",tag:"tahsin"},{q:"Rafi নামের অর্থ কি?",a:"Rafi মানে উঁচু",c:"name",tag:"rafi"},{q:"Nadia নামের অর্থ কি?",a:"Nadia মানে আহ্বানকারী",c:"name",tag:"nadia"},{q:"Fahim নামের অর্থ কি?",a:"Fahim মানে বুদ্ধিমান",c:"name",tag:"fahim"},{q:"Lamia নামের অর্থ কি?",a:"Lamia মানে উজ্জ্বল",c:"name",tag:"lamia"},{q:"Imran নামের অর্থ কি?",a:"Imran মানে সমৃদ্ধ",c:"name",tag:"imran"},{q:"Sadia নামের অর্থ কি?",a:"Sadia মানে সৌভাগ্যবতী",c:"name",tag:"sadia"},{q:"Tanvir নামের অর্থ কি?",a:"Tanvir মানে আলোকিত",c:"name",tag:"tanvir"},{q:"Mim নামের অর্থ কি?",a:"Mim মানে প্রিয়",c:"name",tag:"mim"},{q:"Rakib নামের অর্থ কি?",a:"Rakib মানে পাহারাদার",c:"name",tag:"rakib"},{q:"Faria নামের অর্থ কি?",a:"Faria মানে সুন্দর",c:"name",tag:"faria"},{q:"Sumaiya নামের অর্থ কি?",a:"Sumaiya মানে উঁচু",c:"name",tag:"sumaiya"},{q:"Jannat নামের অর্থ কি?",a:"Jannat মানে জান্নাত",c:"name",tag:"jannat"},{q:"Siam নামের অর্থ কি?",a:"Siam মানে রোজা",c:"name",tag:"siam"},{q:"Rahim নামের অর্থ কি?",a:"Rahim মানে দয়ালু",c:"name",tag:"rahim"},{q:"Karim নামের অর্থ কি?",a:"Karim মানে দানশীল",c:"name",tag:"karim"},{q:"Hafsa নামের অর্থ কি?",a:"Hafsa মানে সিংহী",c:"name",tag:"hafsa"},{q:"Zainab নামের অর্থ কি?",a:"Zainab মানে সুগন্ধি ফুল",c:"name",tag:"zainab"},{q:"Tanjim নামের অর্থ কি?",a:"Tanjim মানে সাজানো",c:"name",tag:"tanjim"},{q:"Sabbir নামের অর্থ কি?",a:"Sabbir মানে ধৈর্যশীল",c:"name",tag:"sabbir"},{q:"Nasrin নামের অর্থ কি?",a:"Nasrin মানে সাহায্যকারী",c:"name",tag:"nasrin"},{q:"Amina নামের অর্থ কি?",a:"Amina মানে নিরাপদ",c:"name",tag:"amina"},{q:"Khadija নামের অর্থ কি?",a:"Khadija মানে সম্মানিত",c:"name",tag:"khadija"},{q:"Bilal নামের অর্থ কি?",a:"Bilal মানে সতেজ",c:"name",tag:"bilal"},{q:"Salman নামের অর্থ কি?",a:"Salman মানে শান্ত",c:"name",tag:"salman"},{q:"Nusrat নামের অর্থ কি?",a:"Nusrat মানে সাহায্য",c:"name",tag:"nusrat"},{q:"Ayesha নামের অর্থ কি?",a:"Ayesha মানে জীবিত",c:"name",tag:"ayesha"},{q:"Hamza নামের অর্থ কি?",a:"Hamza মানে সাহসী",c:"name",tag:"hamza"},{q:"Ali নামের অর্থ কি?",a:"Ali মানে উঁচু",c:"name",tag:"ali"},{q:"Omar নামের অর্থ কি?",a:"Omar মানে দীর্ঘজীবী",c:"name",tag:"omar"},{q:"Usman নামের অর্থ কি?",a:"Usman মানে সাহসী",c:"name",tag:"usman"},{q:"Ayan নামের অর্থ কি?",a:"Ayan মানে আল্লাহর উপহার",c:"name",tag:"ayan"},{q:"Arham নামের অর্থ কি?",a:"Arham মানে দয়ালু",c:"name",tag:"arham"},{q:"Zayan নামের অর্থ কি?",a:"Zayan মানে সুন্দর",c:"name",tag:"zayan"},{q:"Rayan নামের অর্থ কি?",a:"Rayan মানে জান্নাতের দরজা",c:"name",tag:"rayan"},{q:"Fatima নামের অর্থ কি?",a:"Fatima মানে জান্নাতের সরদারনী",c:"name",tag:"fatima"},{q:"Maryam নামের অর্থ কি?",a:"Maryam মানে পবিত্র",c:"name",tag:"maryam"},{q:"Yusuf নামের অর্থ কি?",a:"Yusuf মানে সুন্দর",c:"name",tag:"yusuf"},{q:"Hasan নামের অর্থ কি?",a:"Hasan মানে ভালো",c:"name",tag:"hasan"},{q:"Husain নামের অর্থ কি?",a:"Husain মানে সুন্দর",c:"name",tag:"husain"},{q:"Ibrahim নামের অর্থ কি?",a:"Ibrahim মানে আল্লাহর বন্ধু",c:"name",tag:"ibrahim"},
-{q:"Siam নামের অর্থ কি?",a:"Siam মানে শান্ত, সুন্দর মনের ছেলে",c:"name",tag:"siam নামের অর্থ"},
-{q:"Muhammad নামের অর্থ কি?",a:"Muhammad মানে প্রশংসিত",c:"name",tag:"muhammad নামের অর্থ"},
-{q:"প্রথম নবী কে?",a:"হযরত আদম (আ.)",c:"islamic",tag:"ইসলামিক কুইজ"},
-{q:"কুরআনে কয়টি সূরা?",a:"১১৪ টি",c:"islamic",tag:"ইসলামিক ভিডিও"},
-{q:"৫+৭ কত?",a:"১২",c:"math",tag:"গণিত কুইজ"},
-{q:"বাংলাদেশের রাজধানী?",a:"ঢাকা",c:"gk",tag:"সাধারণ জ্ঞান"},
-{q:"Gmail কিভাবে সুরক্ষিত রাখবো?",a:"2-Step চালু করো, পাসওয়ার্ড কাউকে দিও না",c:"gmail",tag:"gmail সুরক্ষা"},
-{q:"মোবাইল গরম হলে কি করবো?",a:"কিছুক্ষণ রেখে দাও, চার্জে রেখে গেম খেলো না",c:"mobile",tag:"মোবাইল টিপস"},
-{q:"পড়া মনে থাকে না কেন?",a:"একসাথে অনেক পড়ো না, ২৫ মিনিট পড়ে ৫ মিনিট বিরতি নাও",c:"study",tag:"পড়াশোনার টিপস"},
-{q:"নতুন Gmail কিভাবে খুলবো?",a:"Gmail অ্যাপ > Add account > Create account",c:"video",tag:"ভিডিও gmail"},
-];
-let shown=0,current="all";
-function render(){
-let list=document.getElementById("list");list.innerHTML="";
-let s=document.getElementById("search").value.toLowerCase();
-let f=data.filter(x=>{let all=(x.q+" "+x.a+" "+x.tag).toLowerCase();return (current=="all"||x.c==current)&&all.includes(s);});
-f.slice(0,shown+10).forEach(i=>{list.innerHTML+=`<div class="card"><b>${i.q}</b><br><button onclick="alert('${i.a}')">উত্তর দেখো</button></div>`;});
-}
-function showCat(c){current=c;shown=0;render();}
-function loadMore(){shown+=10;render();}
-function doSearch(){current="all";render();}
-render();
+function openPage(id){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function goHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block';window.scrollTo(0,0);}
+function filterBtn(){let v=document.getElementById('searchBox').value.toLowerCase();document.querySelectorAll('#menu button').forEach(b=>{b.style.display=b.innerText.toLowerCase().includes(v)?'block':'none';});}
+function findName(){let v=document.getElementById('nameInput').value.toLowerCase();let r=document.getElementById('nameResult');if(v.includes('সিয়াম')||v.includes('siam')) r.innerHTML='<b>সিয়াম:</b> রোজা / সংযমী';else if(v.includes('রাহিম')) r.innerHTML='<b>রাহিম:</b> দয়ালু';else if(v.includes('করিম')) r.innerHTML='<b>করিম:</b> সম্মানিত';else if(v.includes('ফাতিমা')) r.innerHTML='<b>ফাতিমা:</b> পবিত্র';else if(v=='') r.innerHTML='নাম লিখো, অর্থ দেখাবে।';else r.innerHTML='এই নামটা এখনো যোগ করা হয় নাই।';}
 </script>
 </body>
 </html>
-
