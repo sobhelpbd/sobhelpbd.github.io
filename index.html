@@ -24,8 +24,9 @@ input{width:100%;padding:12px;border:1px solid #ccc;border-radius:12px;font-size
 <div id="home">
   <img src="IMG-20261226-WA8364.jpg" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid white;">
 <header><div style="font-size:40px">🧡</div><h1>SobHelpBD</h1><h2>Siam</h2><p>All help in one place</p></header>
-<input class="search" id="searchBox" placeholder="🔍 Search... Islamic, Math, Name..." oninput="filterBtn()">
-<div class="menu" id="menu">
+<input class="search" id="searchBox" placeholder="🔍 Search... Islamic, Math, Name..." oninput="filterBtn();netSearch()">
+<div id="netResult"></div>
+  <div class="menu" id="menu">
 <button onclick="openPage('islamic')">🕌 Islamic</button><center></center>
 <button onclick="openPage('math')">➗ Mathematics</button>
 <button onclick="openPage('gk')">🧠 General Knowledge</button>
@@ -48,6 +49,7 @@ input{width:100%;padding:12px;border:1px solid #ccc;border-radius:12px;font-size
 function openPage(id){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
 function goHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block';window.scrollTo(0,0);}
 function filterBtn(){let v=document.getElementById('searchBox').value.toLowerCase();document.querySelectorAll('#menu button').forEach(b=>{b.style.display=b.innerText.toLowerCase().includes(v)?'block':'none';});}
+  function netSearch(){let v=document.getElementById('searchBox').value.toLowerCase();let r=document.getElementById('netResult');if(v.includes('internet')||v.includes('ইন্টারনেট')||v.includes('mb'))r.innerHTML='<b>ইন্টারনেট:</b> প্রতিদিন ১ ঘণ্টার বেশি নয়';else r.innerHTML='';}
 function findName(){let v=document.getElementById('nameInput').value.toLowerCase();let r=document.getElementById('nameResult');if(v.includes('সিয়াম')||v.includes('siam')) r.innerHTML='<b>সিয়াম:</b> রোজা / সংযমী';else if(v.includes('রাহিম')) r.innerHTML='<b>রাহিম:</b> দয়ালু';else if(v.includes('করিম')) r.innerHTML='<b>করিম:</b> সম্মানিত';else if(v.includes('ফাতিমা')) r.innerHTML='<b>ফাতিমা:</b> পবিত্র';else if(v=='') r.innerHTML='নাম লিখো, অর্থ দেখাবে।';else r.innerHTML='এই নামটা এখনো যোগ করা হয় নাই।';}
 </script>
 </body>
