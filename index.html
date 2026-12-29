@@ -854,19 +854,25 @@ function nextQuiz(){
   document.getElementById("quizLevel").innerText="লেভেল: "+level;
   document.getElementById("quizQ").innerText=q;
   document.getElementById("quizMsg").innerText="";
-  let wrongs=[];
-  while(wrongs.length<3){
-    let r=gkList[Math.floor(Math.random()*gkList.length)].split("|")[1];
-    if(r!==correct && !wrongs.includes(r)) wrongs.push(r);
-  }
-  let opts=[correct,...wrongs].sort(()=>Math.random()-0.5);
-  let html="";
-  opts.forEach(o=>{
-    html+=`<button onclick="checkQuiz(this,'${o}','${correct}')" style="display:block;width:100%;padding:12px;margin:5px 0;border:1px solid #ddd;border-radius:10px;background:#f5f5f5;font-size:16px;">${o}</button>`;
-  });
-  document.getElementById("quizOpts").innerHTML=html;
-  quizIndex++;
-}
+ let wrongs=[];
+let allAns = gkList.map(x=>x.split("|")[1]);
+let shuffledAns = [...allAns].sort(()=>Math.random()-0.5);
+for(let r of shuffledAns){
+  if(wrongs.length>=3) break;
+  if(r===correct || wrongs.includes(r)) continue;
+  // সংখ্যার প্রশ্নে সংখ্যার উত্তর, তারিখের প্রশ্নে তারিখের উত্তর
+  let isNumQ = /[০-৯0-9]/.test(correct);
+  let isNumR = /[০-৯0-9]/.test(r);
+  let isDateQ = correct.includes("ডিসেম্বর")||correct.includes("মার্চ")||correct.includes("ফেব্রুয়ারি")||correct.includes("এপ্রিল")||correct.includes("সালে");
+  let isDateR = r.includes("ডিসেম্বর")||r.includes("মার্চ")||r.includes("ফেব্রুয়ারি")||r.includes("এপ্রিল")||r.includes("সালে");
+  if(isDateQ && !isDateR) continue;
+  if(isNumQ && !isNumR && wrongs.length<2) continue;
+  wrongs.push(r);
+} 
+
+  
+  
+
 function checkQuiz(btn,ans,correct){
   if(ans===correct){
     quizScore++;
