@@ -3,70 +3,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SobHelpBD - Siam</title>
+<title>Sob Help BD - সব সাহায্য</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:sans-serif;background:#fff7e6}
-header{background:linear-gradient(#ff8a00,#ff4d00);color:#fff;text-align:center;padding:25px 15px 30px;border-radius:0 0 25px 25px}
-header h1{margin:5px 0 0;font-size:32px}
-.search{margin:15px;padding:13px;border:2px solid orange;border-radius:30px;width:calc(100% - 30px);font-size:16px;outline:none}
-.menu{display:flex;flex-direction:column;gap:10px;padding:0 15px}
-button{padding:14px;border:0;border-radius:15px;background:#fff;font-size:17px;box-shadow:0 2px 5px #ddd;cursor:pointer;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-button:active{background:#ffe0b2}
-.page{display:none;padding:15px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Hind Siliguri,Arial,sans-serif}
+body{background:#f2f4f8;padding:10px}
+.top-imgs{display:flex;gap:8px;margin-bottom:10px}
+.top-imgs img{width:33%;height:110px;object-fit:cover;border-radius:12px}
+.search-box{width:100%;padding:13px;border-radius:25px;border:1px solid #ddd;font-size:16px;outline:none;margin-bottom:5px}
+.top-btns{display:flex;gap:8px;margin:8px 0}
+.top-btns button{flex:1;padding:10px;border:none;border-radius:20px;background:#fff;font-weight:bold}
+.back-btn{display:none;background:#111;color:#fff;padding:10px 16px;border:none;border-radius:20px;margin:8px 0;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:14px;padding:16px;text-align:center;box-shadow:0 2px 8px #0001;cursor:pointer}
+.card b{font-size:16px}
+.page{display:none;background:#fff;border-radius:14px;padding:16px}
 .page.active{display:block}
-.back{background:#000;color:#fff;padding:12px 20px;border-radius:20px}
-.card{background:#fff;padding:15px;border-radius:15px;margin:10px 0;box-shadow:0 2px 5px #ddd}
-input{width:100%;padding:12px;border:1px solid #ccc;border-radius:12px;font-size:16px}
+.formula{background:#f8f9ff;border-left:4px solid #4a6cff;padding:10px;margin:10px 0;border-radius:8px}
+.formula b{font-size:17px;color:#111}
+.small{color:#555;font-size:14px;line-height:1.6}
+.inner-search{width:100%;padding:10px;border-radius:20px;border:1px solid #ddd;margin:10px 0}
+h2{margin:10px 0} h3{margin:14px 0 6px;color:#4a6cff}
+.result{border:1px solid #eee;padding:10px;border-radius:10px;margin-top:10px}
 </style>
 </head>
 <body>
-<div id="home" class="page active">
-<img src="https://i.ibb.co.com/sJwrntsW/IMG-20261224-WA4938.jpg" alt="Siam" class="profile-img" style="width:130px;height:130px;object-fit:cover;border-radius:50%;display:block;margin:0 auto;">
-<h1 style="text-align:center;margin:5px 0 0 0;">Siam</h1>
-<p style="text-align:center;margin:0 0 10px 0;">SobHelpBD</p>
-<input class="search" id="searchBox" placeholder="🔍 Search... Islamic, Math, Name..." oninput="netSearch();filterBtn()">
+
+<div class="top-imgs">
+<img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400" alt="Study">
+<img src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=400" alt="Islamic">
+<img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400" alt="Mobile">
+</div>
+
+<input id="searchBox" class="search-box" placeholder="🔍 Search... Islamic, Math, Name...">
+<div class="top-btns">
+<button onclick="googleSearch()">🌐 Google এ খুঁজুন</button>
+<button onclick="showHome()">🏠 হোম</button>
+</div>
+
+<button id="backBtn" class="back-btn" onclick="goBack()">⬅️ Back</button>
 <div id="netResult"></div>
-  <div class="menu" id="menu">
-<button onclick="openPage('islamic')">🕌 Islamic</button><center></center>
-<button onclick="openPage('math')">➗ Mathematics</button>
-<button onclick="openPage('gk')">🧠 General Knowledge</button>
-<button onclick="openPage('name')">💖 Name Meaning</button>
-<button onclick="openPage('gmail')">📧 Gmail Security</button>
-<button onclick="openPage('video')">🎬 Video</button>
-<button onclick="openPage('mobile')">📱 Mobile Tips</button>
-<button onclick="openPage('study')">📚 Study Tips</button>
+
+<!-- HOME -->
+<div id="home" class="page active">
+<div class="grid">
+<div class="card" onclick="openPage('math')"><div>➗</div><b>Mathematics</b><div class="small">সকল সূত্র</div></div>
+<div class="card" onclick="openPage('islamic')"><div>🕌</div><b>Islamic</b><div class="small">নামাজ, সূরা, নিয়ম</div></div>
+<div class="card" onclick="openPage('gk')"><div>🧠</div><b>General Knowledge</b><div class="small">সাধারণ জ্ঞান</div></div>
+<div class="card" onclick="openPage('name')"><div>👶</div><b>Name Meaning</b><div class="small">নামের অর্থ</div></div>
+<div class="card" onclick="openPage('gmail')"><div>📧</div><b>Gmail Security</b><div class="small">জিমেইল নিরাপত্তা</div></div>
+<div class="card" onclick="openPage('mobile')"><div>📱</div><b>Mobile Tips</b><div class="small">মোবাইল টিপস</div></div>
+<div class="card" onclick="openPage('study')"><div>📚</div><b>Study Tip</b><div class="small">পড়ার কৌশল</div></div>
+<div class="card" onclick="openPage('video')"><div>🎥</div><b>Video</b><div class="small">ভিডিও</div></div>
 </div>
 </div>
-<div id="islamic" class="page"><button class="back" onclick="goHome()">⬅ Back</button><h2>🕌 Islamic</h2><div class="card"><b>৫ ওয়াক্ত নামাজ:</b><br>ফজর - ২ রাকাত<br>যোহর - ৪ রাকাত<br>আসর - ৪ রাকাত<br>মাগরিব - ৩ রাকাত<br>এশা - ৪ রাকাত</div><div class="card"><b>দোয়া:</b><br>সুবহানাল্লাহ - ৩৩ বার<br>আলহামদুলিল্লাহ - ৩৩ বার<br>আল্লাহু আকবর - ৩৪ বার</div></div>
-<div id="math" class="page"><button class="back" onclick="goHome()">⬅ Back</button><h2>➗ Mathematics</h2><div class="card"><b>নামতা:</b><br>২ x ১ = ২<br>২ x ২ = ৪<br>২ x ৩ = ৬<br>২ x ৪ = ৮<br>২ x ৫ = ১০</div><div class="card"><b>সূত্র:</b><br>আয়তক্ষেত্র = দৈর্ঘ্য x প্রস্থ<br>বর্গ = বাহু x বাহু<br>ত্রিভুজ = ১/২ x ভূমি x উচ্চতা</div></div>
-<div id="gk" class="page"><button class="back" onclick="goHome()">⬅ Back</button><h2>🧠 General Knowledge</h2><div class="card">🇧🇩 বাংলাদেশের রাজধানী - ঢাকা</div><div class="card">🇧🇩 জাতীয় মাছ - ইলিশ</div><div class="card">🇧🇩 জাতীয় ফল - কাঁঠাল</div><div class="card">🌍 পৃথিবীর সবচেয়ে বড় মহাসাগর - প্রশান্ত মহাসাগর</div></div>
-<div id="name" class="page"><button class="back" onclick="goHome()">⬅ Back</button><h2>💖 Name Meaning</h2><input id="nameInput" placeholder="নাম লিখো... যেমন: সিয়াম" oninput="findName()"><div class="card" id="nameResult">নাম লিখো, অর্থ দেখাবে।<br><br><b>সিয়াম:</b> রোজা / সংযমী<br><b>রাহিম:</b> দয়ালু<br><b>করিম:</b> সম্মানিত<br><b>ফাতিমা:</b> পবিত্র<br><b>আয়েশা:</b> সুখী</div></div>
-<div id="gmail" class="page"><button class="back" onclick="goHome()">⬅ Back</button><h2>📧 Gmail Security</h2><div class="card">1. 2-Step Verification চালু করো<br>2. পাসওয়ার্ড কাউকে দিও না<br>3. অচেনা লিংকে ক্লিক করো না<br>4. অন্য ফোনে লগইন থাকলে Log out করো</div></div>
-<div id="video" class="page"><button class="back" onclick="goHome()">⬅ Back</button><h2>🎬 Video</h2><div class="card">এখানে পরে তোমার YouTube ভিডিও লিংক বসাবো।</div></div>
-<div id="mobile" class="page"><button class="back" onclick="goHome()">⬅ Back</button><h2>📱 Mobile Tips</h2><div class="card"><b>GP MB চেক:</b> *121*1*4#<br><b>GP টাকা চেক:</b> *566#<br><b>নিজের নম্বর:</b> *2#</div><div class="card">ফোন স্লো হলে অপ্রয়োজনীয় অ্যাপ ডিলিট করো।</div></div>
-<div id="study" class="page"><button class="back" onclick="goHome()">⬅ Back</button><h2>📚 Study Tips</h2><div class="card">1. প্রতিদিন ১ ঘণ্টা পড়ো<br>2. মুখস্থ না করে বুঝে পড়ো<br>3. ফোন দূরে রেখে পড়ো<br>4. রাতে তাড়াতাড়ি ঘুমাও</div></div>
+
+<!-- MATH -->
+<div id="page-math" class="page">
+<h2>➗ Mathematics - গণিতের সকল সূত্র</h2>
+<input class="inner-search" placeholder="এখানে খুঁজুন... যেমন: বীজগণিত, ত্রিকোণমিতি" oninput="filterInside(this,'page-math')">
+<h3>বীজগণিত (Algebra)</h3>
+<div class="item"><div class="formula"><b>(a+b)² = a² + 2ab + b²</b><div class="small">দুইটি সংখ্যার যোগফলের বর্গ</div></div>
+<div class="formula"><b>(a-b)² = a² - 2ab + b²</b></div>
+<div class="formula"><b>a² - b² = (a+b)(a-b)</b></div>
+<div class="formula"><b>(a+b)³ = a³ + 3a²b + 3ab² + b³</b></div>
+<div class="formula"><b>a³ - b³ = (a-b)(a² + ab + b²)</b></div>
+<div class="formula"><b>a³ + b³ = (a+b)(a² - ab + b²)</b></div>
+<div class="formula"><b>(x+a)(x+b) = x² + (a+b)x + ab</b></div></div>
+<h3>ত্রিকোণমিতি (Trigonometry)</h3>
+<div class="item"><div class="formula"><b>sin²θ + cos²θ = 1</b></div>
+<div class="formula"><b>1 + tan²θ = sec²θ</b></div>
+<div class="formula"><b>1 + cot²θ = cosec²θ</b></div>
+<div class="formula"><b>sin 30° = 1/2 , cos 30° = √3/2 , tan 30° = 1/√3</b></div>
+<div class="formula"><b>sin 45° = 1/√2 , cos 45° = 1/√2 , tan 45° = 1</b></div>
+<div class="formula"><b>sin 60° = √3/2 , cos 60° = 1/2 , tan 60° = √3</b></div>
+<div class="formula"><b>sin(A+B) = sinA cosB + cosA sinB</b></div></div>
+<h3>পরিসংখ্যান (Statistics)</h3>
+<div class="item"><div class="formula"><b>গড় (Mean) = সব সংখ্যার যোগফল ÷ সংখ্যা</b></div>
+<div class="formula"><b>মধ্যক (Median) = মাঝখানের মান</b></div>
+<div class="formula"><b>প্রচুরক (Mode) = সবচেয়ে বেশি বার আসা সংখ্যা</b></div>
+<div class="formula"><b>পরিসর = সর্বোচ্চ মান - সর্বনিম্ন মান</b></div>
+<div class="formula"><b>ভেদাঙ্ক = Σ(x - গড়)² ÷ n</b></div></div>
+<h3>জ্যামিতি ও পরিমিতি</h3>
+<div class="item"><div class="formula"><b>ত্রিভুজের ক্ষেত্রফল = 1/2 × ভূমি × উচ্চতা</b></div>
+<div class="formula"><b>বৃত্তের ক্ষেত্রফল = πr² , পরিধি = 2πr</b></div>
+<div class="formula"><b>আয়তক্ষেত্রের ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ</b></div>
+<div class="formula"><b>ঘনকের আয়তন = a³</b></div></div>
+</div>
+
+<!-- ISLAMIC -->
+<div id="page-islamic" class="page">
+<h2>🕌 Islamic - ইসলামের সকল নিয়ম</h2>
+<input class="inner-search" placeholder="খুঁজুন... যেমন: ফজর, সূরা ইয়াসিন" oninput="filterInside(this,'page-islamic')">
+<h3>৫ ওয়াক্ত নামাজ</h3>
+<div class="item"><div class="formula"><b>ফজর - ২ রাকাত সুন্নত + ২ রাকাত ফরজ</b><div class="small">ভোরে। এই সময় সূরা ইয়াসিন পড়লে বেশি সওয়াব।</div></div>
+<div class="formula"><b>যোহর - ৪ সুন্নত + ৪ ফরজ + ২ সুন্নত + ২ নফল</b><div class="small">দুপুরে। সূরা ফাতিহার পর যেকোনো সূরা।</div></div>
+<div class="formula"><b>আসর - ৪ সুন্নত + ৪ ফরজ</b></div>
+<div class="formula"><b>মাগরিব - ৩ ফরজ + ২ সুন্নত + ২ নফল</b><div class="small">সূর্য ডোবার পর। সূরা ওয়াকিয়া পড়া উত্তম।</div></div>
+<div class="formula"><b>এশা - ৪ সুন্নত + ৪ ফরজ + ২ সুন্নত + ৩ বিতর</b><div class="small">রাতে। ঘুমের আগে সূরা মুলক পড়লে কবরের আজাব থেকে মুক্তি।</div></div></div>
+<h3>কোন সূরায় বেশি সওয়াব</h3>
+<div class="item"><div class="formula"><b>সূরা ইয়াসিন - কোরআনের হৃদয়</b><div class="small">সকালে পড়লে সারাদিনের কাজে বরকত।</div></div>
+<div class="formula"><b>সূরা আর-রহমান - রহমতের সূরা</b></div>
+<div class="formula"><b>সূরা মুলক - রাতে পড়া সুন্নত</b></div>
+<div class="formula"><b>সূরা কাহফ - শুক্রবারে পড়া সুন্নত</b></div>
+<div class="formula"><b>আয়াতুল কুরসি - প্রত্যেক ফরজ নামাজের পর</b></div></div>
+<h3>নামাজের নিয়ম</h3>
+<div class="item"><div class="small">১. ওযু করে কিবলামুখী হয়ে দাঁড়ানো<br>২. নিয়ত করা<br>৩. তাকবিরে তাহরিমা - আল্লাহু আকবর<br>৪. সূরা ফাতিহা + অন্য সূরা<br>৫. রুকু, সিজদা ঠিকভাবে করা<br>৬. তাশাহুদ, দরুদ, দোয়া মাসুরা পড়ে সালাম ফেরানো</div></div>
+</div>
+
+<!-- OTHER PAGES -->
+<div id="page-gk" class="page"><h2>🧠 General Knowledge</h2><input class="inner-search" placeholder="খুঁজুন..." oninput="filterInside(this,'page-gk')"><div class="item"><div class="formula"><b>বাংলাদেশের রাজধানী - ঢাকা</b></div><div class="formula"><b>জাতীয় মাছ - ইলিশ</b></div><div class="formula"><b>জাতীয় ফল - কাঁঠাল</b></div><div class="formula"><b>সবচেয়ে বড় সমুদ্র সৈকত - কক্সবাজার</b></div></div></div>
+
+<div id="page-name" class="page"><h2>👶 Name Meaning</h2><input class="inner-search" placeholder="নাম লিখে খুঁজুন... যেমন: সিয়াম" oninput="filterInside(this,'page-name')"><div class="item"><div class="formula"><b>সিয়াম - রোজা, সংযম</b></div><div class="formula"><b>আয়েশা - সমৃদ্ধশালী</b></div><div class="formula"><b>মোহাম্মদ - প্রশংসিত</b></div><div class="formula"><b>ফাতিমা - জান্নাতের নারী</b></div></div></div>
+
+<div id="page-gmail" class="page"><h2>📧 Gmail Security</h2><div class="item"><div class="formula"><b>১. Two-Step Verification চালু করুন</b></div><div class="formula"><b>২. শক্ত পাসওয়ার্ড দিন, কাউকে দিবেন না</b></div><div class="formula"><b>৩. অচেনা লিংকে ক্লিক করবেন না</b></div></div></div>
+
+<div id="page-mobile" class="page"><h2>📱 Mobile Tips</h2><div class="item"><div class="formula"><b>ব্যাটারি বাঁচাতে Brightness কমান</b></div><div class="formula"><b>অপ্রয়োজনীয় অ্যাপ ডিলিট করুন</b></div></div></div>
+
+<div id="page-study" class="page"><h2>📚 Study Tip</h2><div class="item"><div class="formula"><b>১. প্রতিদিন একই সময়ে পড়তে বসুন</b></div><div class="formula"><b>২. ২৫ মিনিট পড়া + ৫ মিনিট বিরতি</b></div><div class="formula"><b>৩. লিখে লিখে পড়লে বেশি মনে থাকে</b></div></div></div>
+
+<div id="page-video" class="page"><h2>🎥 Video</h2><p class="small">শীঘ্রই ভিডিও আসছে।</p></div>
+
 <script>
-function openPage(id){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
-function goHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block';window.scrollTo(0,0);}
-function filterBtn(){let v=document.getElementById('searchBox').value.toLowerCase();document.querySelectorAll('#menu button').forEach(b=>{b.style.display=b.innerText.toLowerCase().includes(v)?'block':'none';});}
-  async function netSearch(){let v=document.getElementById('searchBox').value.trim();let r=document.getElementById('netResult');if(v.length<2){r.innerHTML='';return;}r.innerHTML='খুঁজছি...';try{let f=async(u)=>{let x=await fetch(u);let j=await x.json();let p=j.query&&j.query.pages?Object.values(j.query.pages)[0]:null;return p;};let p=await f('https://bn.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch='+encodeURIComponent(v)+'&gsrlimit=1&prop=extracts&exintro&explaintext');if(p&&p.extract){r.innerHTML='<b>'+p.title+'</b><br>'+p.extract;return;}let q=await f('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch='+encodeURIComponent(v)+'&gsrlimit=1&prop=extracts&exintro&explaintext');if(q&&q.extract){r.innerHTML='<b>'+q.title+'</b><br>'+q.extract;return;}r.innerHTML='পাওয়া যায়নি';}catch(e){r.innerHTML='ইন্টারনেট সমস্যা'}}
-function findName(){let v=document.getElementById('nameInput').value.toLowerCase();let r=document.getElementById('nameResult');if(v.includes('সিয়াম')||v.includes('siam')) r.innerHTML='<b>সিয়াম:</b> রোজা / সংযমী';else if(v.includes('রাহিম')) r.innerHTML='<b>রাহিম:</b> দয়ালু';else if(v.includes('করিম')) r.innerHTML='<b>করিম:</b> সম্মানিত';else if(v.includes('ফাতিমা')) r.innerHTML='<b>ফাতিমা:</b> পবিত্র';else if(v=='') r.innerHTML='নাম লিখো, অর্থ দেখাবে।';else r.innerHTML='এই নামটা এখনো যোগ করা হয় নাই।';}
-async function wiki2(v){let f=async(u)=>{try{let x=await fetch(u);let j=await x.json();let p=j.query&&j.query.pages?Object.values(j.query.pages)[0]:null;return p;}catch(e){return null;}};let p=await f('https://bn.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch='+encodeURIComponent(v)+'&gsrlimit=1&prop=extracts&exintro&explaintext');if(p&&p.extract)return p;let q=await f('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch='+encodeURIComponent(v)+'&gsrlimit=1&prop=extracts&exintro&explaintext');return q&&q.extract?q:null;}
-async function findName(){let v=document.getElementById('nameInput').value.trim();v=v.replace(/নামের অর্থ/g,'').trim();let r=document.getElementById('nameResult');if(!v){r.innerHTML='';return;}let n={'কুদ্দুস':'পবিত্র','আব্দুল্লাহ':'আল্লাহর বান্দা','আবদুল কুদ্দুস':'পবিত্র সত্তার বান্দা','মুহাম্মদ':'প্রশংসিত','আহমেদ':'প্রশংসাকারী','রহিম':'দয়ালু','করিম':'দানশীল','সিয়াম':'রোজা','সালাম':'শান্তি','আরিফ':'জ্ঞানী','সাকিব':'উজ্জ্বল','তানভীর':'আলোকিত','ফারিয়া':'সুন্দরী','জান্নাত':'বেহেশত','আয়েশা':'সুখী','ফাতেমা':'পবিত্র নারী','নুসরাত':'সাহায্য','সুমাইয়া':'উচ্চ মর্যাদা','হাসান':'সুন্দর','হোসেন':'সুন্দর','ইমরান':'সমৃদ্ধ','ইউসুফ':'সুন্দর','ইব্রাহিম':'আল্লাহর বন্ধু','আলিফ':'প্রথম অক্ষর','আদিল':'ন্যায়পরায়ণ','আমিন':'বিশ্বস্ত','আনিস':'বন্ধু','কামাল':'পূর্ণতা','জামিল':'সুন্দর','তৌহিদ':'একত্ববাদ','নূর':'আলো','মেহেদি':'মেহেদি পাতা','রাকিব':'পাহারাদার','রফিক':'বন্ধু','শাকিব':'উজ্জ্বল','সাদিক':'সত্যবাদী','সাইফ':'তলোয়ার','সালমান':'নিরাপদ','হাবিব':'প্রিয়','হামিদ':'প্রশংসাকারী','আমিনা':'নিরাপদ','মারিয়া':'পবিত্র','খাদিজা':'অগ্রগামী','মরিয়ম':'পবিত্র','সারা':'রাজকন্যা','হাওয়া':'জীবন','ইয়াসিন':'সুন্দর','ইসমাইল':'আল্লাহ শুনেছেন','আব্দুর রহমান':'দয়ালুর বান্দা','আব্দুর রহিম':'দয়ালুর বান্দা','আব্দুল করিম':'দানশীলের বান্দা','আব্দুল মালেক':'বাদশাহর বান্দা','আব্দুল খালেক':'সৃষ্টিকর্তার বান্দা','আব্দুল আজিজ':'পরাক্রমশালীর বান্দা','মাহমুদ':'প্রশংসিত','মুস্তাফা':'মনোনীত','রহমান':'পরম দয়ালু','আসিফ':'শক্তিশালী','আশিক':'প্রেমিক','আনোয়ার':'আলোকিত','আলম':'জগৎ','আরিয়ান':'মহৎ','আরমান':'ইচ্ছা','আসাদ':'সিংহ','আশরাফ':'সম্মানিত','ইমতিয়াজ':'বিশেষ','ইমন':'ভাগ্যবান','ইউনুস':'কবুতর','ইকবাল':'সৌভাগ্য','ইরফান':'জ্ঞান','উমর':'দীর্ঘজীবী','উসমান':'বুদ্ধিমান','কামরুল':'চাঁদ','কাওসার':'জান্নাতের নদী','কবির':'মহান','কাদের':'সক্ষম','খালেদ':'চিরস্থায়ী','খালিল':'বন্ধু','জাবেদ':'দানশীল','জাকির':'স্মরণকারী','জাহিদ':'ত্যাগী','জাহান':'জগৎ','জুবায়ের':'শক্তিশালী','তাহসিন':'সুন্দর করা','তামিম':'সম্পূর্ণ','তারিক':'সকালের তারা','তৌফিক':'সাফল্য','নাঈম':'আরাম','নাসির':'সাহায্যকারী','নাজমুল':'তারা','নাদিম':'বন্ধু','নাহিদ':'উন্নত','নিলয়':'আশ্রয়','নয়ন':'চোখ','ফারহান':'আনন্দিত','ফারুক':'সত্য-মিথ্যার পার্থক্যকারী','ফয়সাল':'বিচারক','ফাহিম':'বুদ্ধিমান','ফিরোজ':'বিজয়ী','বিলাল':'সুমিষ্ট','মামুন':'বিশ্বস্ত','মাহবুব':'প্রিয়','মিজান':'দাঁড়িপাল্লা','মিলন':'মিলন','মুরাদ':'ইচ্ছা','মুসা':'মুসা নবী','রুবাইয়াত':'চার লাইনের কবিতা','রাহাত':'শান্তি','রিফাত':'উচ্চ','রেজা':'সন্তুষ্টি','রকিব':'পাহারাদার','রুমা':'সুন্দর','রিনা':'সুন্দর','রিয়া':'সুন্দরী','রূপা':'রূপার মতো','রুনা':'সুন্দর','রাবেয়া':'চতুর্থ','রোকেয়া':'উচ্চ','রেশমা':'সিল্ক','রুবিনা':'মূল্যবান পাথর','শারমিন':'ভদ্র','শাহিন':'বাজপাখি','শাহাদাত':'সাক্ষ্য','শামিম':'সুগন্ধি','শরিফ':'ভদ্র','শফিক':'দয়ালু','সাইদ':'ভাগ্যবান','সাব্বির':'ধৈর্যশীল','সাজিদ':'সিজদাকারী','সামির':'বন্ধু','সোহেল':'উজ্জ্বল তারা','সোহান':'সুন্দর','তানজিলা':'অবতীর্ণ','তানিয়া':'রানী','তাসলিমা':'সালাম','তাহমিনা':'মূল্যবান','তাসনিম':'জান্নাতের ঝর্ণা','তানজিম':'সাজানো','নাজমা':'তারা','নাজনীন':'সুন্দরী','নাদিয়া':'আহ্বানকারী','নাহার':'নদী','নাইমা':'নরম','নিশাত':'আনন্দ','নীলা':'নীল','নিপা':'সুন্দর','নূরজাহান':'জগতের আলো','পারভীন':'তারা','পলি':'ছোট','প্রিয়া':'প্রিয়','ফরিদা':'অনন্য,'ফাহমিদা':'বুদ্ধিমতী','ফারজানা':'বুদ্ধিমতী','ফারহানা':'আনন্দিত','বকুল':'ফুল','বাবুল':'ফুল','বিপ্লব':'বিপ্লব','বুলবুল':'বুলবুল পাখি','মিতু':'বন্ধু','মিনা':'বন্দর','মুনা':'ইচ্ছা','মুক্তা':'মুক্তো','মৌসুমি':'ঋতু','মেহজাবিন':'চাঁদের মতো','মাহিয়া':'সুন্দরী','মায়া':'ভালোবাসা','মিম':'অক্ষর','মৌ':'মধু','মুনিরা':'আলোকিত','মনির':'আলোকিত','মাসুদ':'ভাগ্যবান','মাহফুজ':'সংরক্ষিত','মাহমুদা':'প্রশংসিত','মোশারফ':'সম্মানিত','মোতালেব':'প্রার্থী','মোবারক':'বরকতময়','মোস্তফা':'মনোনীত','মোহাম্মদ':'প্রশংসিত','মোহন':'আকর্ষণীয়','মোহনা':'নদীর মোহনা','রহিমা':'দয়ালু','রেহানা':'সুগন্ধি','রোজিনা':'গোলাপ','রোজা':'রোজা','রেহান':'সুগন্ধি','রোহান':'উন্নত','রোহিত':'লাল','সাবিনা':'ফুল','সালমা':'নিরাপদ','সামিয়া':'উচ্চ','সানিয়া':'উজ্জ্বল','সাদিয়া':'ভাগ্যবতী','সাইমা':'রোজাদার','সামসুন':'সূর্য','সাবরিনা':'ধৈর্যশীল','সালেহা':'সৎ','সুফিয়া':'পবিত্র','সোনিয়া':'সোনালি','সুমন':'সুন্দর মন','সোহানা':'সুন্দর','হালিমা':'ধৈর্যশীল','হামিদা':'প্রশংসাকারী','হাসিনা':'সুন্দরী','হানিফা':'সত্যবাদী','হুমায়রা':'লালচে','হেলাল':'নতুন চাঁদ'};if(n[v]){r.innerHTML='<b>'+v+'</b><br>'+n[v];}else{r.innerHTML='এই নামটা এখনো যোগ হয় নাই';}}
-function addInner(){[['islamic','ইসলামিক বিষয় লিখো...'],['math','গণিত লিখো...'],['gk','যেকোনো বিষয় লিখো...']].forEach(a=>{let d=document.getElementById(a[0]);let inp=document.createElement('input');inp.placeholder=a[1];let res=document.createElement('div');res.className='card';res.innerHTML='লিখো, তথ্য দেখাবে।';inp.oninput=async()=>{let v=inp.value.trim();if(v.length<2){res.innerHTML='লিখো, তথ্য দেখাবে।';return;}res.innerHTML='ইন্টারনেটে খুঁজছি...';let p=await wiki2(v);res.innerHTML=p?'<b>'+p.title+'</b><br>'+p.extract:'পাওয়া যায়নি';};d.insertBefore(res,d.children[2]);d.insertBefore(inp,d.children[2]);});}addInner();
-async function wiki2(v){let low=v.toLowerCase();let all={'নামাজ':'নামাজ হলো ইসলামের ৫টি স্তম্ভের একটি। দিনে ৫ ওয়াক্ত নামাজ ফরজ।','রোজা':'রোজা হলো রমজান মাসে পানাহার থেকে বিরত থাকা।','সিয়াম':'সিয়াম অর্থ রোজা / সংযমী।'};for(let k in all){if(low.includes(k))return{title:v,extract:all[k]};}return{title:v,extract:'শুধু মূল শব্দটা লিখো'};}
-var mb2=document.querySelectorAll('button')[0].parentElement;var nb2=document.createElement('button');nb2.innerText='📱 ফোন ও জিমেইল সুরক্ষা';nb2.onclick=()=>openPage('secure');mb2.appendChild(nb2);var sp2=document.createElement('div');sp2.id='secure';sp2.className='page';sp2.innerHTML='<h2>📱 ফোন ও জিমেইল সুরক্ষা</h2><div class="card">ফোনে শক্ত লক দাও। জিমেইলে 2-Step Verification চালু করো, কাউকে OTP দিও না।</div><a href="https://youtube.com/@sobhelpbd?si=hwAT-Ljc_fJglTlF" target="_blank"><button style="background:#ff0000">▶️ আমার ইউটিউব চ্যানেল দেখো</button></a>';document.body.appendChild(sp2);
-  function openPage(id){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));var p=document.getElementById(id);if(p)p.classList.add('active');window.scrollTo(0,0);}
-</script>
-  <script>
-function openPage(id){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));var p=document.getElementById(id);if(p)p.classList.add('active');window.scrollTo(0,0);}
+let historyStack=[];
+function openPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('page-'+id).classList.add('active');
+  historyStack.push('home');
+  document.getElementById('backBtn').style.display='block';
+  window.scrollTo(0,0);
+}
+function showHome(){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('home').classList.add('active');
+  document.getElementById('backBtn').style.display='none';
+  document.getElementById('netResult').innerHTML='';
+}
+function goBack(){
+  if(historyStack.length>0){ historyStack.pop(); showHome(); }
+  else showHome();
+}
 function filterBtn(){
-let v=document.getElementById("searchBox").value.toLowerCase();
-document.querySelectorAll(".btn").forEach(function(b){
-b.style.display=b.innerText.toLowerCase().includes(v)?"":"none";
-});
-    }</script>
-  
+  let v=document.getElementById('searchBox').value.toLowerCase();
+  document.querySelectorAll('#home .card').forEach(function(c){
+    c.style.display=c.innerText.toLowerCase().includes(v)?'':'none';
+  });
+  if(v.length>1){ netSearch(); }
+}
+function filterInside(input,pageId){
+  let v=input.value.toLowerCase();
+  document.querySelectorAll('#'+pageId+' .item, #'+pageId+' .formula').forEach(function(el){
+    if(el.classList.contains('item')) return;
+    el.style.display=el.innerText.toLowerCase().includes(v)?'':'none';
+  });
+}
+async function netSearch(){
+  let v=document.getElementById('searchBox').value.trim();
+  if(v.length<2) return;
+  let r=document.getElementById('netResult');
+  r.innerHTML='খুঁজছি...';
+  try{
+    let res=await fetch('https://bn.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(v));
+    if(!res.ok) throw new Error('not found');
+    let d=await res.json();
+    r.innerHTML='<div class="result"><b>'+d.title+'</b><p class="small">'+(d.extract||'')+'</p><a href="'+d.content_urls.desktop.page+'" target="_blank">উইকিপিডিয়ায় পড়ুন</a></div>';
+  }catch(e){
+    r.innerHTML='<div class="result">সাইটে পাওয়া যায়নি। <a href="https://www.google.com/search?q='+encodeURIComponent(v)+'" target="_blank">গুগলে খুঁজুন</a></div>';
+  }
+}
+document.getElementById('searchBox').addEventListener('input', filterBtn);
+function googleSearch(){
+  let v=document.getElementById('searchBox').value.trim();
+  if(!v){ alert('প্রথমে কিছু লিখুন'); return; }
+  window.open('https://www.google.com/search?q='+encodeURIComponent(v),'_blank');
+}
+</script>
 </body>
 </html>
