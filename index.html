@@ -61,7 +61,12 @@ var mb2=document.querySelectorAll('button')[0].parentElement;var nb2=document.cr
 </script>
   <script>
 function openPage(id){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));var p=document.getElementById(id);if(p)p.classList.add('active');window.scrollTo(0,0);}
-</script>
+function filterBtn(){
+let v=document.getElementById("searchBox").value.toLowerCase();
+document.querySelectorAll(".btn").forEach(function(b){
+b.style.display=b.innerText.toLowerCase().includes(v)?"":"none";
+});
+    }</script>
   
 </body>
 </html>
