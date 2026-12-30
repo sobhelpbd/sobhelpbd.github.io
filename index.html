@@ -866,7 +866,11 @@ for(let r of shuffledAns){
   let isNumR = /[০-৯0-9]/.test(r);
   let isDateQ = correct.includes("ডিসেম্বর")||correct.includes("মার্চ")||correct.includes("ফেব্রুয়ারি")||correct.includes("এপ্রিল")||correct.includes("সালে");
   let isDateR = r.includes("ডিসেম্বর")||r.includes("মার্চ")||r.includes("ফেব্রুয়ারি")||r.includes("এপ্রিল")||r.includes("সালে");
+ let rQ = gkList.find(s=>s.split("|")[1]===r) || "";
+ if(q.includes("রাজধানী") && !rQ.includes("রাজধানী")) continue;
   if(isDateQ && !isDateR) continue;
+ if(q.includes("বাংলা মানে") && !rQ.includes("বাংলা মানে")) continue;
+ 
   if(isNumQ && !isNumR && wrongs.length<2) continue;
   wrongs.push(r);
 } 
