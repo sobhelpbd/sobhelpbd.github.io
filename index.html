@@ -869,8 +869,17 @@ for(let r of shuffledAns){
   if(isNumQ && !isNumR && wrongs.length<2) continue;
   wrongs.push(r);
 } 
-
-  
+let opts=[...wrongs,correct].sort(()=>Math.random()-0.5);
+let box=document.getElementById("quizOpts");
+box.innerHTML="";
+opts.forEach(o=>{
+let b=document.createElement("button");
+b.innerText=o;
+b.onclick=()=>checkQuiz(b,o,correct);
+box.appendChild(b);
+});
+quizIndex++;
+    }  
   
 
 function checkQuiz(btn,ans,correct){
